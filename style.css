@@ -1,0 +1,531 @@
+* {
+    font-family: 'Noto Sans Mono', 'Font Awesome 7 Free', 'Font Awesome 7 Brands', monospace;
+    font-size: 13px;
+}
+
+window#waybar {
+    background-color: rgb(0, 0, 0);
+    border-bottom: 0px solid rgba(100, 114, 125, 0);
+    color: #ffffff;
+    transition-property: background-color;
+    transition-duration: .5s;
+    border-radius: 0;
+    min-height: 35px;
+}
+
+
+window#waybar.hidden {
+    opacity: 0.9;
+}
+
+/*
+window#waybar.empty {
+    background-color: transparent;
+}
+window#waybar.solo {
+    background-color: #FFFFFF;
+}
+*/
+
+window#waybar.termite {
+    background-color: #3F3F3F;
+}
+
+window#waybar.chromium {
+    background-color: #000000;
+    border: none;
+}
+
+button {
+    /* Use box-shadow instead of border so the text isn't offset */
+    box-shadow: inset 0 -3px transparent;
+    /* Avoid rounded borders under each button name */
+    border: none;
+    border-radius: 0;
+}
+
+/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
+button:hover {
+    background: inherit;
+    box-shadow: inset 0 -3px #ffffff;
+}
+
+/* you can set a style on hover for any module like this */
+#pulseaudio:hover {
+    background-color: #0000009b;
+    border-radius: 30;
+    border-bottom: 0px solid #ffffff;
+
+}
+
+#workspaces button {
+    padding: 0 10px;
+    font-size: 10px;
+    background-color: #67606000;
+    margin-left: 8px;
+    color: #ffffff7b;
+    border-radius: 100;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    border-bottom: none;
+    box-shadow: none;
+    text-shadow: none;
+
+
+}
+
+#workspaces button:hover {
+    background: #00000097;
+    border-bottom: none;
+    box-shadow: none;
+    text-shadow: none;
+    font-size: 30px;
+
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    border-radius: 100;
+    color: #ffffff;
+
+
+}
+
+#workspaces button.urgent {
+    background-color: #eb4d4b;
+    border-radius: 6;
+}
+
+#mode {
+    background-color: #64727D;
+
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon,
+#custom-launcher #mpd {
+    padding: 0 10px;
+    color: #ffffff;
+
+}
+
+#window,
+#workspaces {
+    margin: 0 4px;
+    border-radius: 6;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left>widget:first-child>#workspaces {
+    margin-left: 2;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right>widget:last-child>#workspaces {
+    margin-right: 2;
+}
+
+#clock {
+    background-color: #00000000;
+    color: #ffffff;
+    border-radius: 30;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-bottom: 0px solid #ffffff;
+
+
+}
+
+#clock:hover {
+    border-bottom: 0px solid #ffffff;
+    border-radius: 30;
+
+
+}
+
+#battery {
+    background-color: #0000009b;
+    color: #ffffff;
+    border-radius: 30;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-bottom: 0px solid #ffffff;
+
+
+}
+
+#battery:hover {
+    border-bottom: 0px solid #ffffff;
+}
+
+#battery.charging:hover {
+    border-bottom: 0px solid #ffffff;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #24c427;
+    background-color: #0000009b;
+    border-radius: 30;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-bottom: 0px solid #ffffff;
+}
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+
+/* Using steps() instead of linear as a timing function to limit cpu usage */
+#battery.critical:not(.charging) {
+    background-color: #f53c3c;
+    color: #ffffff;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#power-profiles-daemon {
+    padding-right: 15px;
+}
+
+#power-profiles-daemon.performance {
+    background-color: #f53c3c;
+    color: #ffffff;
+}
+
+#power-profiles-daemon.balanced {
+    background-color: #2980b9;
+    color: #ffffff;
+}
+
+#power-profiles-daemon.power-saver {
+    background-color: #2ecc71;
+    color: #000000;
+}
+
+label:focus {
+    background-color: #000000;
+}
+
+#cpu {
+    background-color: #0000009b;
+    color: #ffffff;
+    border-radius: 30;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-bottom: 0px solid #ffffff;
+}
+
+#cpu:hover {
+    border-bottom: 0px solid #ffffff;
+}
+
+#custom-notification {
+    background-color: #0000009b;
+    color: #ffffff;
+    border-radius: 30;
+    margin-top: 5px;
+    margin-bottom: 4px;
+    border-bottom: 0px solid #ffffff;
+    padding: 0 8;
+}
+
+#memory {
+    background-color: #9b59b6;
+}
+
+#disk {
+    background-color: #964B00;
+}
+
+#backlight {
+    background-color: #90b1b1;
+}
+
+#network {
+    background-color: #0000009b;
+    border-radius: 30;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-bottom: 0px solid #ffffff;
+}
+
+#network:hover {
+    border-bottom: 0px solid #ffffff;
+}
+
+#network.disconnected {
+    background-color: #f53c3c;
+}
+
+#pulseaudio {
+    background-color: #0000009b;
+    color: #ffffff;
+    border-radius: 30;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-bottom: 0px solid #ffffff;
+}
+
+#pulseaudio.muted {
+    background-color: #90b1b1;
+    color: #2a5c45;
+}
+
+#wireplumber {
+    background-color: #fff0f5;
+    color: #000000;
+}
+
+#wireplumber.muted {
+    background-color: #f53c3c;
+}
+
+#custom-media {
+    background-color: #66cc99;
+    color: #2a5c45;
+    min-width: 100px;
+}
+
+#custom-media.custom-spotify {
+    background-color: #66cc99;
+}
+
+#custom-media.custom-vlc {
+    background-color: #ffa000;
+}
+
+#temperature {
+    background-color: #0000009b;
+    border-radius: 30;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-bottom: 0px solid #ffffff;
+}
+
+#temperature:hover {
+    border-bottom: 0px solid #ffffff;
+}
+
+#temperature.critical {
+    background-color: #eb4d4b;
+    border-bottom: 2px solid #ffffff;
+}
+
+#tray {
+    background-color: #2980b9;
+}
+
+#tray>.passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray>.needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #eb4d4b;
+}
+
+#idle_inhibitor {
+    background-color: #2d3436;
+}
+
+#idle_inhibitor.activated {
+    background-color: #ecf0f1;
+    color: #2d3436;
+}
+
+#mpd {
+    background-color: #66cc99;
+    color: #2a5c45;
+}
+
+#mpd.disconnected {
+    background-color: #f53c3c;
+}
+
+#mpd.stopped {
+    background-color: #90b1b1;
+}
+
+#mpd.paused {
+    background-color: #51a37a;
+}
+
+#language {
+    background: #00b093;
+    color: #740864;
+    padding: 0 5px;
+    margin: 0 5px;
+    min-width: 16px;
+}
+
+#keyboard-state {
+    background: #97e1ad;
+    color: #000000;
+    padding: 0 0px;
+    margin: 0 5px;
+    min-width: 16px;
+}
+
+#keyboard-state>label {
+    padding: 0 5px;
+}
+
+#keyboard-state>label.locked {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+#scratchpad {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+#scratchpad.empty {
+    background-color: transparent;
+}
+
+#privacy {
+    padding: 0;
+}
+
+#privacy-item {
+    padding: 0 5px;
+    color: white;
+}
+
+#privacy-item.screenshare {
+    background-color: #cf5700;
+}
+
+#privacy-item.audio-in {
+    background-color: #1ca000;
+}
+
+#privacy-item.audio-out {
+    background-color: #0069d4;
+}
+
+#privacy-item.location {
+    background-color: #00afff;
+}
+
+#custom-log {
+    background-color: #0000009b;
+    color: #ffffff;
+    border-radius: 100;
+    min-width: 25px;
+    margin-top: 5px;
+    border-bottom: 0px solid #ffffff;
+    margin-bottom: 5px;
+    margin-right: 8px;
+}
+
+#custom-log:hover {
+    border-bottom: 0px solid #ffffff;
+}
+
+#custom-launcher {
+    background-color: #0000009b;
+    color: #ffffff;
+    border-radius: 100px;
+    min-width: 12px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-bottom: 0px solid #ffffff;
+    padding: 0 7px;
+}
+
+#custom-launcher:hover {
+    border-bottom: 0px solid #ffffff;
+}
+
+#taskbar {
+    background-color: #00000098;
+    color: #ffffff;
+    border-radius: 10;
+    padding: 0 8;
+    min-width: 18px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-bottom: 0px solid #ffffff;
+}
+
+#taskbar.empty {
+    background: transparent;
+    border: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0px;
+    margin-top: 5px;
+    min-height: 29px;
+}
+
+#custom-separator {
+    background-color: #08080800;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+#custom-cava {
+    background-color: #0000009b;
+    font-family: "JetBrainsMono Nerd Font", "FiraCode Nerd Font", monospace;
+    font-size: 13px;
+    border-radius: 10;
+    color: #ffffff;
+    padding: 0 8px;
+    margin-left: 3px;
+    margin-right: 3px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-bottom: 0px solid #ffffff;
+
+
+
+}
+
+#custom-player {
+    background-color: #0000009b;
+    border-radius: 60;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    min-width: 100px;
+    border-bottom: 0px solid #ffffff;
+    padding: 0 15;
+}
+
+#custom-player:hover {
+    border-bottom: 0px solid #ffffff;
+}
+
+*:hover>#custom-log,
+*:hover>#custom-launcher,
+*:hover>#taskbar,
+*:hover>#custom-notification,
+*:hover>#custom-cava,
+*:hover>#custom-player {
+    border-bottom: 0px solid #ffffff;
+}
