@@ -1,0 +1,80 @@
+configuration{
+    display-drun:">";
+    modi:"drun";
+    show-icons:true;
+    drun-display-format: "{icon} {name}";
+    font: " JetBrainsMono Nerd Font Medium 12";
+}
+ 
+@theme "/dev/null"
+
+*{ 
+    background-color: #0f0f0f6c;
+
+}
+
+window {
+    width: 40%;
+    border-radius:30px;
+}
+mainbox{
+    orientation: horizontal;
+    children : [listbox,imagebox];
+    
+
+}
+element {
+    text-color: #ffffff;
+
+}
+element-text {
+    background-color: transparent ; 
+    text-color: #ffffff;
+    
+}
+element-icon { 
+    size: 30;
+    background-color: transparent;
+}
+element slected.normal {
+    background-color: transparent;
+    
+}
+inputbar{ 
+    children: [prompt , entry ];
+}
+prompt{
+    enabled: true;
+    text-color: #ffffff;
+    padding: 10px;
+}
+entry {
+    placeholder: "Search";
+    cursor: pointer;
+    padding: 10px ;
+    background-color: transparent;
+    
+}
+entry, element-text{
+    text-color: #ffffff;
+    background-color: transparent;
+}
+listview{
+    columns: 1;
+    lines: 12;
+    
+}
+imagebox{
+    background-image: url("/home/adarsh/Pictures/kanon/ka7.png",both);
+    background-color: transparent;
+    width:40%;
+    expand: true;
+    children: [dummy];
+
+
+}
+listbox{
+    children:[inputbar,listview];
+    padding: 16px;
+
+}
